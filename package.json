@@ -1,0 +1,27 @@
+{
+  "name": "@local/asun-desk",
+  "version": "2.0.1",
+  "private": true,
+  "description": "小书桌·活页版：一个 DSH 侧栏常驻插件，只读本地 Markdown 笔记，每 15 秒翻一页，显示最近三条、今日值日、日记索引与本地时刻。",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": ["index.js", "client.js", "cordis.patch.yml", "locale/*.json", "icon.svg", "examples", "README.md", "LICENSE"],
+  "scripts": {
+    "test": "node --test",
+    "sync-fallback": "node scripts/sync-fallback.mjs"
+  },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-layout", "@deepseek-ai/dsh-client-ui-sidebar"]
+    }
+  }
+}
